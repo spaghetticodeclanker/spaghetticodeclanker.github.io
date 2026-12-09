@@ -1,0 +1,49 @@
+/* Design tokens: colour, type, spacing, motion. Edit here to re-theme the whole site. */
+:root {
+  /* Colour: near-black blue base, cyan/teal accent */
+  --bg: #070B12;
+  --bg2: #0B111C;
+  --surface: #0E1623;
+  --line: #1A2535;
+  --line2: #243246;
+  --text: #E8EEF6;
+  --text-soft: #CFDBE6;
+  --body: #B8C5D5;
+  --muted: #9AA8BC;
+  --dim: #7D8BA0;           /* >= 4.5:1 on --bg */
+  --cyan: #45D6E3;
+  --cyan-hi: #6CE2EC;
+  --teal: #2BB5A8;
+  --cyan-soft: rgba(69, 214, 227, .12);
+  --on-cyan: #04121A;
+  --panel-warm: #221D17;    /* background the network-study SVG figures were drawn for */
+  --panel-light: #FFFFFF;   /* background for white-ground charts */
+
+  /* Type */
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --fs-small: .875rem;
+  --fs-label: .78rem;
+  --fs-body: 1rem;
+  --fs-lede: clamp(1.1rem, 1.8vw, 1.35rem);
+  --fs-h3: clamp(1.15rem, 1.6vw, 1.32rem);
+  --fs-h2: clamp(1.5rem, 2.8vw, 2.1rem);
+  --fs-h1: clamp(2.4rem, 6vw, 4.6rem);
+
+  /* Spacing and layout */
+  --gutter: clamp(20px, 5vw, 56px);
+  --wrap: min(1180px, 100% - 2 * var(--gutter));
+  --sp-1: .5rem;
+  --sp-2: 1rem;
+  --sp-3: 1.5rem;
+  --sp-4: 2.5rem;
+  --sp-5: clamp(56px, 9vw, 112px);
+  --radius-s: 10px;
+  --radius: 16px;
+  --radius-l: 22px;
+  --nav-h: 68px;
+
+  /* Motion: spring-like, critically damped curves */
+  --ease: cubic-bezier(.32, .72, 0, 1);
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+}

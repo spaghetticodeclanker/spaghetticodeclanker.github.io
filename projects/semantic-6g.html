@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meaning, not bits · Joel LeVecque</title>
+<meta name="description" content="A queueing model and simulator testing whether meaning-level robot messages make today&#x27;s networks sufficient, and what still needs 6G.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Meaning, not bits · Joel LeVecque">
+<meta property="og:description" content="A queueing model and simulator testing whether meaning-level robot messages make today&#x27;s networks sufficient, and what still needs 6G.">
+<meta name="theme-color" content="#070B12">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/motion.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Joel LeVecque, home"><i aria-hidden="true"></i><span>Joel LeVecque</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../projects/index.html" aria-current="page">Projects</a></li>
+        <li><a href="https://www.linkedin.com/in/joel-levecque/" target="_blank" rel="noopener">LinkedIn<span class="ext-ico" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="page-hero"><div class="wrap">
+  <p class="crumb"><a href="index.html">Projects</a> / Meaning, not bits</p>
+  <h1>Meaning, Not Bits: Semantic Communication for Warehouse Robots</h1>
+  <p class="lede">A queueing model and simulator testing whether meaning-level robot messages make today&#x27;s networks sufficient, and what still needs 6G.</p>
+  <dl class="facts">
+    <div><dt class="mono">Context</dt><dd>ECE 514, AI-Assisted Analysis of Emerging Internet/6G Applications, University of Victoria</dd></div>
+    <div><dt class="mono">Dates</dt><dd>Fall 2026</dd></div>
+    <div><dt class="mono">Focus</dt><dd>6G, semantic communication, queueing theory</dd></div>
+  </dl>
+</div></div>
+<div class="wrap cs-body">
+  <nav class="toc" aria-label="Sections on this page"><ol><li><a href="#overview"><span>01</span>Overview</a></li><li><a href="#objective"><span>02</span>Objective</a></li><li><a href="#my-role"><span>03</span>My role</a></li><li><a href="#approach"><span>04</span>Approach</a></li><li><a href="#outcome"><span>05</span>Outcome</a></li><li><a href="#skills-gained"><span>06</span>Skills gained</a></li><li><a href="#artifacts"><span>07</span>Artifacts</a></li><li><a href="#reflection"><span>08</span>Reflection</a></li></ol></nav>
+  <article>
+<section class="cs-sec" id="overview" aria-labelledby="overview-h" data-motion="reveal">
+<span class="num" aria-hidden="true">01</span><h2 id="overview-h">Overview</h2>
+<div class="prose"><p>Semantic, or goal-oriented, communication is a core design idea proposed for 6G: send what the receiver needs to act, not every bit. I applied it to warehouse robots that warn each other about obstacles. Instead of streaming video, a robot sends a short report (position, velocity, timestamp, confidence). The question was whether such reports make today's networks sufficient, and what still needs 6G. ECE 514 is explicitly AI-assisted, so the project also tested how to direct and verify AI-produced engineering work.</p></div>
+</section>
+<section class="cs-sec" id="objective" aria-labelledby="objective-h" data-motion="reveal">
+<span class="num" aria-hidden="true">02</span><h2 id="objective-h">Objective</h2>
+<div class="prose"><ul><li>Model a shared robot link as a queue with a deadline and a semantic-correctness factor.</li><li>Compare the fleet a link serves with semantic reports versus video.</li><li>Test how reporting rate, timing and queue policy affect information freshness.</li><li>Separate what works today from what needs 6G-era design.</li></ul></div>
+</section>
+<section class="cs-sec" id="my-role" aria-labelledby="my-role-h" data-motion="reveal">
+<span class="num" aria-hidden="true">03</span><h2 id="my-role-h">My role</h2>
+<div class="prose"><p>The course is explicitly AI-assisted, and my AI usage log records each tool's part. ChatGPT proposed the scenario and the M/M/1 model and wrote the first simulator; later, Claude, under my direction, proposed and ran five new experiments and built the poster. I selected the topic from options proposed and set the project's scope. I did not rewrite the AI-produced model or code. Instead, I reran the Python experiments myself and evaluated the results, recomputed key values by hand, checked the 3GPP table myself and spot-checked the references.</p></div>
+</section>
+<section class="cs-sec" id="approach" aria-labelledby="approach-h" data-motion="reveal">
+<span class="num" aria-hidden="true">04</span><h2 id="approach-h">Approach</h2>
+<div class="prose"><ul><li><strong>Model:</strong> an M/M/1 queue where an update counts only if delivered, within a 50 ms deadline, and correctly interpreted.</li><li><strong>Simulator:</strong> Python/NumPy, discrete-event, using the exact queue recursion rather than the formulas.</li><li><strong>Statistics:</strong> 20 replications per point, 95% confidence intervals, checked against closed forms.</li><li><strong>Requirements</strong> from 3GPP TS 22.104 and ITU-R sources.</li><li><strong>Five experiments:</strong> video baseline, age of information, filtering, keep-latest buffer, heavy load.</li><li>Every parameter labelled illustrative, not measured.</li></ul></div>
+</section>
+<section class="cs-sec" id="outcome" aria-labelledby="outcome-h" data-motion="reveal">
+<span class="num" aria-hidden="true">05</span><h2 id="outcome-h">Outcome</h2>
+<div class="prose"><ul><li>Semantic reports support at least 25× more robots than video on the same link: 24 vs 0 at 1.2 Mbit/s; 24,994 vs 997 at 1 Gbit/s.</li><li>Reporting faster than about 20 updates/s makes information older; staggering cuts its age by 38%.</li><li>Goal-oriented filtering roughly triples the supportable fleet (25 → 78).</li><li>A keep-latest buffer stays stable where a first-come queue collapses (from 29 robots).</li><li>Extra bandwidth hits a 94.05% ceiling; slower computing (81.3%) or a less accurate model (77.4%) costs far more.</li><li>Conclusion: the bits fit today; timing, computation and semantic correctness need 6G-era design.</li></ul></div>
+<div class="key-visual wide"><figure>
+  <a class="frame panel-light" href="../assets/semantic-6g/fig_video.png" data-lightbox data-panel="panel-light"><img src="../assets/semantic-6g/fig_video.png" alt="Log-log chart of robots served with at least 95% on time against link capacity for semantic updates, 1 Mbit/s video and 10 Mbit/s video. At 1.2 Mbit/s, 24 robots fit and no video stream does." width="2491" height="1541" loading="lazy" decoding="async"></a>
+  <figcaption>Semantic reports let the same link carry at least 25× more robots than video.</figcaption>
+</figure></div>
+</section>
+<section class="cs-sec" id="skills-gained" aria-labelledby="skills-gained-h" data-motion="reveal">
+<span class="num" aria-hidden="true">06</span><h2 id="skills-gained-h">Skills gained</h2>
+<div class="prose"><ul class="gained"><li>I can now validate a queueing model against discrete-event simulation.</li><li>I can now report replicated results with confidence intervals.</li><li>I can now trace requirements to standards such as 3GPP TS 22.104.</li><li>I can now direct AI tools and verify their output against data and sources.</li><li>I can now present quantitative results on a poster.</li></ul></div>
+</section>
+<section class="cs-sec" id="artifacts" aria-labelledby="artifacts-h" data-motion="reveal">
+<span class="num" aria-hidden="true">07</span><h2 id="artifacts-h">Artifacts</h2>
+<div class="art-group wide"><h3>Documents</h3><div class="pdf-card no-thumb"><div><span class="mono kind">PDF · poster_A_48x36.pdf</span><h4>Poster: Meaning, not bits</h4><p>Final project poster (48 × 36 in): "Meaning, not bits".</p><div class="btns"><a class="btn pri sm" href="../assets/semantic-6g/poster_A_48x36.pdf" target="_blank" rel="noopener">Open PDF<span class="sr-only"> (opens in a new tab)</span></a><a class="btn sec sm" href="../assets/semantic-6g/poster_A_48x36.pdf" download>Download</a></div></div></div>
+<div class="pdf-embed"><object data="../assets/semantic-6g/poster_A_48x36.pdf#view=FitH" type="application/pdf" aria-label="Research poster on semantic communication between warehouse robots, with model, results and 6G outlook sections."><div class="fallback"><p>This browser cannot show the PDF inline. Use Open PDF or Download above.</p></div></object></div></div>
+<div class="art-group wide"><h3>Images</h3><div class="gallery"><figure>
+  <a class="frame panel-light" href="../assets/semantic-6g/fig_video.png" data-lightbox data-panel="panel-light"><img src="../assets/semantic-6g/fig_video.png" alt="Log-log chart of robots served with at least 95% on time against link capacity for semantic updates, 1 Mbit/s video and 10 Mbit/s video. At 1.2 Mbit/s, 24 robots fit and no video stream does." width="2491" height="1541" loading="lazy" decoding="async"></a>
+  <figcaption>Semantic reports let the same link carry at least 25× more robots than video.</figcaption>
+</figure>
+<figure>
+  <a class="frame panel-light" href="../assets/semantic-6g/fig_aoi.png" data-lightbox data-panel="panel-light"><img src="../assets/semantic-6g/fig_aoi.png" alt="Chart of average age of obstacle information against reporting rate for 24 robots. Random reports reach a minimum near 72 ms at 20 updates/s; staggered periodic reports stay lower, near 44 ms." width="2328" height="1567" loading="lazy" decoding="async"></a>
+  <figcaption>Information is freshest at about 20 updates/s; staggered reporting is 38% fresher.</figcaption>
+</figure>
+<figure>
+  <a class="frame panel-light" href="../assets/semantic-6g/fig_filter.png" data-lightbox data-panel="panel-light"><img src="../assets/semantic-6g/fig_filter.png" alt="Chart of relevant updates used in time against robots sharing the link. Sending every update collapses near 25 robots; filtering holds near 89% until about 75 robots." width="2777" height="1567" loading="lazy" decoding="async"></a>
+  <figcaption>Sending only route-relevant updates roughly triples the fleet the link can serve.</figcaption>
+</figure>
+<figure>
+  <a class="frame panel-light" href="../assets/semantic-6g/fig_latest.png" data-lightbox data-panel="panel-light"><img src="../assets/semantic-6g/fig_latest.png" alt="Chart of average information age against robots. First come, first served rises sharply and overloads from 29 robots; keep-latest grows gradually to about 155 ms at 100 robots." width="2328" height="1540" loading="lazy" decoding="async"></a>
+  <figcaption>Keeping only each robot's newest update prevents queue collapse.</figcaption>
+</figure>
+<figure>
+  <a class="frame panel-light" href="../assets/semantic-6g/fig_ceiling.png" data-lightbox data-panel="panel-light"><img src="../assets/semantic-6g/fig_ceiling.png" alt="Chart comparing useful on-time delivery under doubled bandwidth, slower computing and a less accurate model." width="2385" height="1492" loading="lazy" decoding="async"></a>
+  <figcaption>More bandwidth hits a ceiling set by accuracy and loss; computing and model accuracy matter more.</figcaption>
+</figure></div></div>
+<div class="art-group wide"><h3>Code</h3><figure>
+<div class="code"><p class="code-head"><span class="mono file">simulate_excerpt.py</span><a href="../assets/semantic-6g/simulate_excerpt.py" download>Download</a></p><pre tabindex="0" aria-label="Python source code for the queue_events and run functions."><code><span class="t-c"># Excerpt from sim/simulate.py (ECE 514 semantic-communication study).</span>
+<span class="t-c"># Event-driven FCFS queue: samples arrivals and service times, then applies</span>
+<span class="t-c"># the exact single-server recursion start_i = max(a_i, finish_(i-1)).</span>
+<span class="t-c"># Time units are seconds. BASE holds the illustrative baseline parameters.</span>
+<span class="t-k">import</span> math
+<span class="t-k">import</span> numpy <span class="t-k">as</span> np
+
+BASE = dict(f=<span class="t-n">20</span>., bg=<span class="t-n">20</span>., bits=<span class="t-n">2000</span>., capacity=<span class="t-n">1_200_000</span>., fixed=<span class="t-n">.012</span>,
+            deadline=<span class="t-n">.05</span>, loss=<span class="t-n">.01</span>, correct=<span class="t-n">.95</span>, warmup=<span class="t-n">60</span>., duration=<span class="t-n">600</span>.)
+<span class="t-k">def</span> queue_events(arrival, service):
+    <span class="t-s">&quot;&quot;&quot;Explicit event times for an unlimited FCFS, work-conserving server.&quot;&quot;&quot;</span>
+    start=np.empty(len(arrival)); finish=np.empty(len(arrival)); last=<span class="t-n">0</span>.
+    <span class="t-k">for</span> i,(a,s) <span class="t-k">in</span> enumerate(zip(arrival,service)):
+        start[i]=max(a,last); last=start[i]+s; finish[i]=last
+    <span class="t-k">return</span> start,finish
+
+<span class="t-k">def</span> analytical(n,p):
+    lam=n*p[<span class="t-s">&#x27;f&#x27;</span>]+p[<span class="t-s">&#x27;bg&#x27;</span>]; mu=p[<span class="t-s">&#x27;capacity&#x27;</span>]/p[<span class="t-s">&#x27;bits&#x27;</span>]; gap=mu-lam
+    <span class="t-k">if</span> gap&lt;=<span class="t-n">0</span>: <span class="t-k">return</span> dict(rho=lam/mu,stable=<span class="t-k">False</span>)
+    rd=(<span class="t-n">1</span>-p[<span class="t-s">&#x27;loss&#x27;</span>])*(-math.expm1(-gap*(p[<span class="t-s">&#x27;deadline&#x27;</span>]-p[<span class="t-s">&#x27;fixed&#x27;</span>]))) <span class="t-k">if</span> p[<span class="t-s">&#x27;deadline&#x27;</span>]&gt;p[<span class="t-s">&#x27;fixed&#x27;</span>] <span class="t-k">else</span> <span class="t-n">0</span>.
+    <span class="t-k">return</span> dict(stable=<span class="t-k">True</span>,rho=lam/mu,latency_ms=<span class="t-n">1000</span>*(p[<span class="t-s">&#x27;fixed&#x27;</span>]+<span class="t-n">1</span>/gap),
+                p99_ms=<span class="t-n">1000</span>*(p[<span class="t-s">&#x27;fixed&#x27;</span>]+math.log(<span class="t-n">100</span>)/gap),jitter_ms=<span class="t-n">1000</span>/gap,
+                pdr=<span class="t-n">1</span>-p[<span class="t-s">&#x27;loss&#x27;</span>],timely=rd,useful=p[<span class="t-s">&#x27;correct&#x27;</span>]*rd,
+                useful_updates_s=n*p[<span class="t-s">&#x27;f&#x27;</span>]*p[<span class="t-s">&#x27;correct&#x27;</span>]*rd)
+
+<span class="t-k">def</span> run(n,traffic,service_kind,p,seed):
+    streams=np.random.SeedSequence(seed).spawn(<span class="t-n">5</span>)
+    ar,br,sr,lr,qr=[np.random.default_rng(s) <span class="t-k">for</span> s <span class="t-k">in</span> streams]
+    end=p[<span class="t-s">&#x27;warmup&#x27;</span>]+p[<span class="t-s">&#x27;duration&#x27;</span>]
+    <span class="t-k">if</span> traffic==<span class="t-s">&#x27;poisson&#x27;</span>:
+        robots=poisson(n*p[<span class="t-s">&#x27;f&#x27;</span>],end,ar)
+    <span class="t-k">elif</span> traffic==<span class="t-s">&#x27;periodic&#x27;</span>:
+        phases=ar.uniform(<span class="t-n">0</span>,<span class="t-n">1</span>/p[<span class="t-s">&#x27;f&#x27;</span>],n)
+        robots=np.concatenate([np.arange(ph,end,<span class="t-n">1</span>/p[<span class="t-s">&#x27;f&#x27;</span>]) <span class="t-k">for</span> ph <span class="t-k">in</span> phases])
+    <span class="t-k">elif</span> traffic==<span class="t-s">&#x27;synchronized&#x27;</span>:
+        phase=ar.uniform(<span class="t-n">0</span>,<span class="t-n">1</span>/p[<span class="t-s">&#x27;f&#x27;</span>])
+        robots=np.repeat(np.arange(phase,end,<span class="t-n">1</span>/p[<span class="t-s">&#x27;f&#x27;</span>]),n)
+    <span class="t-k">else</span>: <span class="t-k">raise</span> ValueError(traffic)
+    bg=poisson(p[<span class="t-s">&#x27;bg&#x27;</span>],end,br)
+    a=np.concatenate([robots,bg]); tag=np.arange(len(a))&lt;len(robots)
+    order=np.argsort(a,kind=<span class="t-s">&#x27;stable&#x27;</span>); a=a[order];tag=tag[order]
+    mean_s=p[<span class="t-s">&#x27;bits&#x27;</span>]/p[<span class="t-s">&#x27;capacity&#x27;</span>]
+    service=sr.exponential(mean_s,len(a)) <span class="t-k">if</span> service_kind==<span class="t-s">&#x27;exponential&#x27;</span> <span class="t-k">else</span> np.full(len(a),mean_s)
+    starts,ends=queue_events(a,service)
+    <span class="t-c"># Arrival cohort: keep every robot packet entering during measurement,</span>
+    <span class="t-c"># including its completion beyond the measurement window (drain queue).</span>
+    mask=tag &amp; (a&gt;=p[<span class="t-s">&#x27;warmup&#x27;</span>]) &amp; (a&lt;end)
+    delay=ends[mask]-a[mask]+p[<span class="t-s">&#x27;fixed&#x27;</span>]
+    delivered=lr.random(len(delay))&gt;=p[<span class="t-s">&#x27;loss&#x27;</span>]
+    semantic=qr.random(len(delay))&lt;p[<span class="t-s">&#x27;correct&#x27;</span>]
+    timely=delivered &amp; (delay&lt;=p[<span class="t-s">&#x27;deadline&#x27;</span>])
+    received=delay[delivered]
+    busy=np.maximum(<span class="t-n">0</span>,np.minimum(ends,end)-np.maximum(starts,p[<span class="t-s">&#x27;warmup&#x27;</span>])).sum()/p[<span class="t-s">&#x27;duration&#x27;</span>]
+    <span class="t-k">assert</span> <span class="t-n">0</span>&lt;=busy&lt;=<span class="t-n">1</span>+<span class="t-n">1e-10</span>
+    <span class="t-k">assert</span> np.all(ends&gt;=a) <span class="t-k">and</span> np.all(starts[<span class="t-n">1</span>:]&gt;=ends[:-<span class="t-n">1</span>])
+    <span class="t-k">return</span> dict(packets=len(delay),rho=busy,latency_ms=received.mean()*<span class="t-n">1000</span>,
+                p99_ms=np.quantile(received,<span class="t-n">.99</span>)*<span class="t-n">1000</span>,jitter_ms=received.std(ddof=<span class="t-n">1</span>)*<span class="t-n">1000</span>,
+                pdr=delivered.mean(),timely=timely.mean(),useful=(timely &amp; semantic).mean(),
+                useful_updates_s=(timely &amp; semantic).sum()/p[<span class="t-s">&#x27;duration&#x27;</span>],
+                observed_arrivals_s=len(a[(a&gt;=p[<span class="t-s">&#x27;warmup&#x27;</span>])])/p[<span class="t-s">&#x27;duration&#x27;</span>])</code></pre></div>
+<figcaption>Python excerpt: the event-driven queue at the core of the simulator.</figcaption>
+</figure></div>
+</section>
+<section class="cs-sec" id="reflection" aria-labelledby="reflection-h" data-motion="reveal">
+<span class="num" aria-hidden="true">08</span><h2 id="reflection-h">Reflection</h2>
+<div class="prose"><p>I did not change the AI-produced model or code in this project. My part in checking it was hands-on: I reran the Python experiments myself and evaluated the results. Reproducing the original results exactly gave me a fixed point to trust before relying on the newer experiments.</p>
+<p>The project still changed how I think about AI-produced work. The tools wrote code and drew conclusions quickly, but speed made checking more important, not less. Cross-checks during the final stage caught real errors. A summary quoted 89.36% for filtering at 10 robots when the data said 89.28%; 89.36% was the 28-robot row. A claimed "40-run re-check" had no saved data behind it, so the claim was removed. Each would have looked convincing in a final report.</p>
+<p>I also learned to read results for what they are. The age-optimal rate landing on the 20 updates/s baseline looked like a design insight, but it was a coincidence of illustrative parameters.</p>
+<p>The main limitation is that every parameter is an assumption. There is no radio, MAC or perception model, so the numbers show trends, not deployable capacities.</p>
+<p>Next time, I would write my own verification checklist before delegating any step.</p></div>
+</section>
+  </article>
+</div>
+<div class="wrap">
+  <nav class="pn" aria-label="More projects">
+    <a href="p2p-session-telemetry.html"><span class="mono">Previous project</span><b>P2P Session Telemetry Monitor</b></a>
+    <a class="next" href="gardenwall.html"><span class="mono">Next project</span><b>Gardenwall</b></a>
+  </nav>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>© 2026 Joel LeVecque</p>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/joel-levecque/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+      <li><a href="https://github.com/spaghetticodeclanker/Gardenwall" target="_blank" rel="noopener">Gardenwall on GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../js/site.js"></script>
+</body>
+</html>

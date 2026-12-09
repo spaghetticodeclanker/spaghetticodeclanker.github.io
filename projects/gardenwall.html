@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gardenwall · Joel LeVecque</title>
+<meta name="description" content="A Windows desktop app that runs local AI models inside operating-system sandboxes, with the user approving every risky action.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gardenwall · Joel LeVecque">
+<meta property="og:description" content="A Windows desktop app that runs local AI models inside operating-system sandboxes, with the user approving every risky action.">
+<meta name="theme-color" content="#070B12">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/motion.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Joel LeVecque, home"><i aria-hidden="true"></i><span>Joel LeVecque</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../projects/index.html" aria-current="page">Projects</a></li>
+        <li><a href="https://www.linkedin.com/in/joel-levecque/" target="_blank" rel="noopener">LinkedIn<span class="ext-ico" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="page-hero"><div class="wrap">
+  <p class="crumb"><a href="index.html">Projects</a> / Gardenwall</p>
+  <h1>Gardenwall: Local AI that never trusts the model</h1>
+  <p class="lede">A Windows desktop app that runs local AI models inside operating-system sandboxes, with the user approving every risky action.</p>
+  <dl class="facts">
+    <div><dt class="mono">Context</dt><dd>Independent open-source project</dd></div>
+    <div><dt class="mono">Dates</dt><dd>2026; v0.1.0 Windows preview released 2026-11-26</dd></div>
+    <div><dt class="mono">Focus</dt><dd>Rust, Windows security, sandboxing</dd></div>
+  </dl>
+</div></div>
+<div class="wrap cs-body">
+  <nav class="toc" aria-label="Sections on this page"><ol><li><a href="#overview"><span>01</span>Overview</a></li><li><a href="#objective"><span>02</span>Objective</a></li><li><a href="#my-role"><span>03</span>My role</a></li><li><a href="#approach"><span>04</span>Approach</a></li><li><a href="#outcome"><span>05</span>Outcome</a></li><li><a href="#skills-gained"><span>06</span>Skills gained</a></li><li><a href="#artifacts"><span>07</span>Artifacts</a></li><li><a href="#reflection"><span>08</span>Reflection</a></li></ol></nav>
+  <article>
+<section class="cs-sec" id="overview" aria-labelledby="overview-h" data-motion="reveal">
+<span class="num" aria-hidden="true">01</span><h2 id="overview-h">Overview</h2>
+<div class="prose"><p>Gardenwall is an open-source desktop app for running AI language models on your own computer: finding a model that fits your graphics card, chatting with it, and using it as a coding and research agent. Most local AI apps trust the model to behave. Gardenwall assumes the opposite: the model, its file, its runtime and every tool server may be hostile, so each is confined by the operating system, not by a prompt. The model proposes actions; trusted code and the user decide.</p></div>
+</section>
+<section class="cs-sec" id="objective" aria-labelledby="objective-h" data-motion="reveal">
+<span class="num" aria-hidden="true">02</span><h2 id="objective-h">Objective</h2>
+<div class="prose"><ul><li>Make sure a model's output can never create or widen a permission.</li><li>Confine every untrusted component in an operating-system sandbox, and fail closed when no sandbox is available.</li><li>Require user approval for files outside granted folders and for anything that leaves the computer.</li><li>Protect stored conversations and the update channel.</li></ul></div>
+</section>
+<section class="cs-sec" id="my-role" aria-labelledby="my-role-h" data-motion="reveal">
+<span class="num" aria-hidden="true">03</span><h2 id="my-role-h">My role</h2>
+<div class="prose">
+<p>I conceived Gardenwall, made its design and security decisions, directed the work and verified the results through testing and review. AI coding tools assisted with the implementation.</p></div>
+</section>
+<section class="cs-sec" id="approach" aria-labelledby="approach-h" data-motion="reveal">
+<span class="num" aria-hidden="true">04</span><h2 id="approach-h">Approach</h2>
+<div class="prose"><ul><li><strong>Architecture:</strong> a Rust workspace of 22 crates as the trusted core, a Tauri 2 shell with a React and TypeScript interface, and a pinned, hash-verified llama.cpp runtime.</li><li><strong>Sandboxing:</strong> on Windows, the model runtime, agent commands, tool servers and content parsers each run in an AppContainer with a Job Object. Linux commands use Landlock and seccomp.</li><li><strong>No network for commands:</strong> I rejected a filtered connection as too hard to get right. When a step needs the internet, the agent shows the user the exact command to run.</li><li><strong>Egress gateway:</strong> approved web requests reach only public HTTPS addresses, with DNS pinning against server-side request forgery and a scan for outgoing secrets.</li><li><strong>Approvals:</strong> built by the core from stored requests, never from the model's words; single use, expiring after five minutes.</li><li><strong>Data protection:</strong> chats encrypted with XChaCha20-Poly1305 under a DPAPI-protected key; updates install only after a signature check.</li><li><strong>Testing:</strong> sandbox-escape suites, a red-team suite of scripted malicious models, and fuzzing of untrusted-data parsers.</li></ul></div>
+<div class="key-visual wide"><figure>
+  <a class="frame " href="../assets/gardenwall/approval.png" data-lightbox data-panel=""><img src="../assets/gardenwall/approval.png" alt="An approval card titled &quot;Change a file that can run commands later?&quot; showing a diff that adds a curl command to a pre-commit hook, with Deny and Allow once buttons." width="1200" height="600" loading="lazy" decoding="async"></a>
+  <figcaption>An approval card stops the agent from editing a Git hook that would run a command outside the sandbox.</figcaption>
+</figure></div>
+</section>
+<section class="cs-sec" id="outcome" aria-labelledby="outcome-h" data-motion="reveal">
+<span class="num" aria-hidden="true">05</span><h2 id="outcome-h">Outcome</h2>
+<div class="prose"><ul><li>Released v0.1.0 as a public Windows preview on 2026-11-26 (Apache 2.0).</li><li>74 well-known chat templates reviewed for hidden instructions.</li><li>10 fuzz targets, plus escape suites for the Windows and Linux sandboxes.</li><li>Known limits documented publicly.</li></ul></div>
+</section>
+<section class="cs-sec" id="skills-gained" aria-labelledby="skills-gained-h" data-motion="reveal">
+<span class="num" aria-hidden="true">06</span><h2 id="skills-gained-h">Skills gained</h2>
+<div class="prose"><ul class="gained"><li>I can now design a system from a threat model, deciding what is untrusted and where each boundary is enforced.</li><li>I can now confine processes with Windows AppContainers and Job Objects.</li><li>I can now defend against server-side request forgery across IPv4, IPv6 and their translation forms.</li><li>I can now direct AI coding tools while keeping responsibility for design and verification.</li></ul></div>
+</section>
+<section class="cs-sec" id="artifacts" aria-labelledby="artifacts-h" data-motion="reveal">
+<span class="num" aria-hidden="true">07</span><h2 id="artifacts-h">Artifacts</h2>
+<div class="art-group wide"><h3>Images</h3><div class="gallery"><figure>
+  <a class="frame " href="../assets/gardenwall/home.png" data-lightbox data-panel=""><img src="../assets/gardenwall/home.png" alt="Gardenwall&#x27;s Home dashboard showing a 27B model loaded and sandboxed, a GPU memory bar, system RAM and a list of agent sessions." width="1300" height="910" loading="lazy" decoding="async"></a>
+  <figcaption>The Home page: the loaded model is marked as sandboxed, with GPU and system memory and recent agent sessions.</figcaption>
+</figure>
+<figure>
+  <a class="frame " href="../assets/gardenwall/approval.png" data-lightbox data-panel=""><img src="../assets/gardenwall/approval.png" alt="An approval card titled &quot;Change a file that can run commands later?&quot; showing a diff that adds a curl command to a pre-commit hook, with Deny and Allow once buttons." width="1200" height="600" loading="lazy" decoding="async"></a>
+  <figcaption>An approval card stops the agent from editing a Git hook that would run a command outside the sandbox.</figcaption>
+</figure>
+<figure>
+  <a class="frame " href="../assets/gardenwall/run-yourself.png" data-lightbox data-panel=""><img src="../assets/gardenwall/run-yourself.png" alt="A card where the agent asks the user to run &quot;npm install --save-dev vitest&quot; themselves, warning that it would run outside the sandbox." width="1200" height="600" loading="lazy" decoding="async"></a>
+  <figcaption>Agent commands have no network, so the agent asks the user to run a package install instead.</figcaption>
+</figure>
+<figure>
+  <a class="frame " href="../assets/gardenwall/research.png" data-lightbox data-panel=""><img src="../assets/gardenwall/research.png" alt="A card showing a research question written by the model, editable by the user, with Allow research and Don&#x27;t research buttons." width="1200" height="600" loading="lazy" decoding="async"></a>
+  <figcaption>Only the research question the user approves leaves the computer.</figcaption>
+</figure>
+<figure>
+  <a class="frame " href="../assets/gardenwall/find-a-model.png" data-lightbox data-panel=""><img src="../assets/gardenwall/find-a-model.png" alt="The Find a model page recommending a 27B model labelled &quot;Fits on the GPU&quot;, with two alternatives below." width="1200" height="600" loading="lazy" decoding="async"></a>
+  <figcaption>Model suggestions with fit labels based on the GPU's measured memory.</figcaption>
+</figure>
+<figure>
+  <a class="frame " href="../assets/gardenwall/project-ready.png" data-lightbox data-panel=""><img src="../assets/gardenwall/project-ready.png" alt="A project setup panel listing toolchains to turn on, a missing Python install and a package fetch command." width="1200" height="600" loading="lazy" decoding="async"></a>
+  <figcaption>The "Ready to work?" check lists what a project still needs, each with its fix.</figcaption>
+</figure>
+<figure>
+  <a class="frame " href="../assets/gardenwall/privacy.png" data-lightbox data-panel=""><img src="../assets/gardenwall/privacy.png" alt="Privacy settings with toggles for offline mode and lockdown mode and a description of what lockdown stops." width="1200" height="600" loading="lazy" decoding="async"></a>
+  <figcaption>Offline mode and lockdown mode, the emergency stop for a model that seems to be a risk.</figcaption>
+</figure></div></div>
+<div class="art-group wide"><h3>Videos</h3><div class="videos"><figure>
+  <video controls preload="metadata" playsinline muted width="1920" height="1080" aria-label="A captioned screen walkthrough of Gardenwall&#x27;s Home page, agent session, approvals, web settings, models and lockdown."><source src="../assets/gardenwall/gardenwall-ui-walkthrough.mp4#t=1" type="video/mp4"><a href="../assets/gardenwall/gardenwall-ui-walkthrough.mp4">Download the video (MP4)</a></video>
+  <figcaption>A 97-second guided tour of the interface using demo data (no model running).</figcaption>
+</figure></div></div>
+<div class="art-group wide"><h3>Code</h3><figure>
+<div class="code"><p class="code-head"><span class="mono file">egress-addr-excerpt.rs</span><a href="../assets/gardenwall/egress-addr-excerpt.rs" download>Download</a></p><pre tabindex="0" aria-label="Rust source code for an is_public function that rejects loopback, private, link-local, CGNAT, reserved and IPv6 translation addresses."><code><span class="t-c">// Excerpt from Gardenwall, crates/gardenwall-egress/src/addr.rs (lines 1-52).</span>
+<span class="t-c">// Source: https://github.com/spaghetticodeclanker/Gardenwall (Apache License 2.0).</span>
+<span class="t-c">// The egress gateway checks both typed-in and DNS-resolved addresses with is_public(),</span>
+<span class="t-c">// so an approved web request cannot reach this computer, the local network or a</span>
+<span class="t-c">// cloud metadata service.</span>
+
+<span class="t-c">//! Public-address rules (ADR-007 §10.3).</span>
+
+<span class="t-k">use</span> std::net::{IpAddr, Ipv4Addr, Ipv6Addr};
+
+<span class="t-c">/// Whether `ip` is a globally routable address that web tools may contact.</span>
+<span class="t-k">pub</span> <span class="t-k">fn</span> is_public(ip: IpAddr) -&gt; bool {
+    <span class="t-k">match</span> ip {
+        IpAddr::V4(v4) =&gt; is_public_v4(v4),
+        IpAddr::V6(v6) =&gt; is_public_v6(v6),
+    }
+}
+
+<span class="t-k">fn</span> is_public_v4(ip: Ipv4Addr) -&gt; bool {
+    <span class="t-k">let</span> [a, b, c, _] = ip.octets();
+    !(ip.is_unspecified()
+        || ip.is_loopback()
+        || ip.is_private()
+        || ip.is_link_local() <span class="t-c">// 169.254/16, including cloud metadata</span>
+        || ip.is_multicast()
+        || ip.is_broadcast()
+        || ip.is_documentation()
+        || a == <span class="t-n">0</span> <span class="t-c">// &quot;this network&quot;</span>
+        || (a == <span class="t-n">100</span> &amp;&amp; (<span class="t-n">64</span>..<span class="t-n">128</span>).contains(&amp;b)) <span class="t-c">// CGNAT 100.64/10</span>
+        || (a == <span class="t-n">192</span> &amp;&amp; b == <span class="t-n">0</span> &amp;&amp; c == <span class="t-n">0</span>) <span class="t-c">// IETF protocol assignments</span>
+        || (a == <span class="t-n">198</span> &amp;&amp; (b == <span class="t-n">18</span> || b == <span class="t-n">19</span>)) <span class="t-c">// benchmarking 198.18/15</span>
+        || a &gt;= <span class="t-n">240</span>) <span class="t-c">// reserved 240/4</span>
+}
+
+<span class="t-k">fn</span> is_public_v6(ip: Ipv6Addr) -&gt; bool {
+    <span class="t-c">// Embedded IPv4 forms are judged by the IPv4 address they reach.</span>
+    <span class="t-k">if</span> <span class="t-k">let</span> <span class="t-k">Some</span>(v4) = ip.to_ipv4_mapped() {
+        <span class="t-k">return</span> is_public_v4(v4);
+    }
+    <span class="t-k">let</span> s = ip.segments();
+    <span class="t-c">// NAT64 well-known prefix 64:ff9b::/96 reaches an IPv4 address.</span>
+    <span class="t-k">if</span> s[<span class="t-n">0</span>] == <span class="t-n">0x64</span> &amp;&amp; s[<span class="t-n">1</span>] == <span class="t-n">0xff9b</span> &amp;&amp; s[<span class="t-n">2</span>..<span class="t-n">6</span>] == [<span class="t-n">0</span>, <span class="t-n">0</span>, <span class="t-n">0</span>, <span class="t-n">0</span>] {
+        <span class="t-k">let</span> v4 = Ipv4Addr::new((s[<span class="t-n">6</span>] &gt;&gt; <span class="t-n">8</span>) <span class="t-k">as</span> u8, s[<span class="t-n">6</span>] <span class="t-k">as</span> u8, (s[<span class="t-n">7</span>] &gt;&gt; <span class="t-n">8</span>) <span class="t-k">as</span> u8, s[<span class="t-n">7</span>] <span class="t-k">as</span> u8);
+        <span class="t-k">return</span> is_public_v4(v4);
+    }
+    !(ip.is_unspecified()
+        || ip.is_loopback()
+        || ip.is_multicast()
+        || (s[<span class="t-n">0</span>] &amp; <span class="t-n">0xfe00</span>) == <span class="t-n">0xfc00</span> <span class="t-c">// unique local fc00::/7</span>
+        || (s[<span class="t-n">0</span>] &amp; <span class="t-n">0xffc0</span>) == <span class="t-n">0xfe80</span> <span class="t-c">// link-local fe80::/10</span>
+        || (s[<span class="t-n">0</span>] &amp; <span class="t-n">0xffc0</span>) == <span class="t-n">0xfec0</span> <span class="t-c">// deprecated site-local</span>
+        || (s[<span class="t-n">0</span>] == <span class="t-n">0x2001</span> &amp;&amp; s[<span class="t-n">1</span>] == <span class="t-n">0x0db8</span>) <span class="t-c">// documentation</span>
+        || (s[<span class="t-n">0</span>] == <span class="t-n">0x2001</span> &amp;&amp; s[<span class="t-n">1</span>] &lt; <span class="t-n">0x0200</span>) <span class="t-c">// IETF protocol assignments, incl. Teredo</span>
+        || (s[<span class="t-n">0</span>] == <span class="t-n">0x64</span> &amp;&amp; s[<span class="t-n">1</span>] == <span class="t-n">0xff9b</span> &amp;&amp; s[<span class="t-n">2</span>] == <span class="t-n">1</span>) <span class="t-c">// local-use NAT64 64:ff9b:1::/48 (RFC 8215)</span>
+        || s[<span class="t-n">0</span>] == <span class="t-n">0x2002</span> <span class="t-c">// 6to4 can reach private IPv4</span>
+        || s[<span class="t-n">0</span>] == <span class="t-n">0x0100</span> &amp;&amp; s[<span class="t-n">1</span>..<span class="t-n">4</span>] == [<span class="t-n">0</span>, <span class="t-n">0</span>, <span class="t-n">0</span>] <span class="t-c">// discard-only 100::/64</span>
+        || s[<span class="t-n">0</span>] == <span class="t-n">0</span>) <span class="t-c">// IPv4-compatible and other ::/16 forms</span>
+}</code></pre></div>
+<figcaption>The egress gateway's public-address rules: the check that keeps web requests away from local and private networks.</figcaption>
+</figure></div>
+<div class="art-group wide"><h3>Source</h3><div class="link-card"><div><span class="mono">Repository</span><p>The public source repository and v0.1.0 release.</p></div><a class="btn pri" href="https://github.com/spaghetticodeclanker/Gardenwall" target="_blank" rel="noopener" aria-label="Link to the Gardenwall repository on GitHub. (opens in a new tab)">View on GitHub</a></div></div>
+</section>
+<section class="cs-sec" id="reflection" aria-labelledby="reflection-h" data-motion="reveal">
+<span class="num" aria-hidden="true">08</span><h2 id="reflection-h">Reflection</h2>
+<div class="prose"><p>The design decision I changed my mind on most was the ambition of the project itself. Gardenwall began as a simple chat interface for talking to language models. It grew into a complete, privacy- and security-focused solution for running AI locally, built on one rule: the model is untrusted. That rule shaped many later choices. For example, I removed network access from agent commands and designed the "Run this yourself" card instead, which taught me that a security boundary is often a product design problem as well as a technical one.</p>
+<p>The part of the project I changed my mind on most often was the visual direction and interface layout. I revised both repeatedly as the scope grew, and eventually carried out a full overhaul of the user interface.</p>
+<p>Directing AI coding tools on a project of this size taught me a great deal about organizing their work, planning the project and writing clear prompts, and about checking their output so that low-quality, unverified code does not reach the product.</p>
+<p>I also learned to state limits honestly. Approvals still appear in the main window rather than an isolated one, secret detection is pattern-based, and the installer is not code-signed. Publishing those limits makes the claims I do make believable.</p></div>
+</section>
+  </article>
+</div>
+<div class="wrap">
+  <nav class="pn" aria-label="More projects">
+    <a href="semantic-6g.html"><span class="mono">Previous project</span><b>Meaning, not bits</b></a>
+    <a class="next" href="logs-talk-back.html"><span class="mono">Next project</span><b>When the logs talk back</b></a>
+  </nav>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>© 2026 Joel LeVecque</p>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/joel-levecque/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+      <li><a href="https://github.com/spaghetticodeclanker/Gardenwall" target="_blank" rel="noopener">Gardenwall on GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joel LeVecque · Security and networking ePortfolio</title>
+<meta name="description" content="ePortfolio of Joel LeVecque, MEng student in telecommunications and information security at UVic: I secure the networks businesses run on, and explain why it matters in plain language.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Joel LeVecque · Security and networking ePortfolio">
+<meta property="og:description" content="ePortfolio of Joel LeVecque, MEng student in telecommunications and information security at UVic: I secure the networks businesses run on, and explain why it matters in plain language.">
+<meta name="theme-color" content="#070B12">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/motion.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Joel LeVecque, home"><i aria-hidden="true"></i><span>Joel LeVecque</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects/index.html">Projects</a></li>
+        <li><a href="https://www.linkedin.com/in/joel-levecque/" target="_blank" rel="noopener">LinkedIn<span class="ext-ico" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<section class="hero" aria-labelledby="hero-name">
+  <canvas class="hero-canvas" data-motion="topology" aria-hidden="true"></canvas>
+  <div class="hero-cols" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap hero-inner">
+    <div class="hero-row1" data-motion="entrance" style="--i:0"><p class="label">MEng Telecommunications &amp; Information Security · University of Victoria</p><p class="mono">ePortfolio · 2026</p></div>
+    <h1 class="hero-name" id="hero-name"><span data-motion="entrance" style="--i:1">Joel</span><span class="outline" data-motion="entrance" style="--i:2">LeVecque</span></h1>
+    <div class="hero-trace" data-motion="entrance" style="--i:3" aria-hidden="true">
+      <span class="ax" style="top:6px;left:0">rtt ms</span><span class="ax" style="bottom:6px;right:0">time</span>
+      <svg data-motion="trace" preserveAspectRatio="none"></svg>
+    </div>
+    <div class="hero-bottom">
+      <p class="hero-tagline" data-motion="entrance" style="--i:4">I secure the networks businesses run on, and explain why it matters in plain language.</p>
+      <p class="support" data-motion="entrance" style="--i:5">IT administrator and graduate engineering student with a commerce degree. I work where infrastructure, security and business decisions meet.</p>
+      <div class="btns" data-motion="entrance" style="--i:6"><a class="btn pri" href="projects/index.html">View projects</a><a class="btn sec" href="about.html">About me</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="feat-h"><div class="wrap">
+  <div class="sec-head" data-motion="reveal"><h2 id="feat-h">Featured projects</h2><a href="projects/index.html">All projects</a></div>
+  <div class="grid2">
+<a class="card" href="projects/gardenwall.html" data-motion="reveal">
+  <div class="card-thumb"><img src="assets/gardenwall/home.png" alt="" width="1300" height="910" loading="lazy" decoding="async"></div>
+  <div class="card-top"><span class="mono"><span class="n">01</span>&nbsp;&nbsp;Independent · 2026</span><span class="go" aria-hidden="true">↗</span></div>
+  <h3>Gardenwall: Local AI that never trusts the model</h3>
+  <p>A Windows desktop app that runs local AI models inside operating-system sandboxes, with the user approving every risky action.</p>
+  <ul class="tags" aria-label="Topics"><li>Rust</li><li>Windows security</li><li>sandboxing</li><li>AI security</li></ul>
+</a>
+<a class="card" href="projects/logs-talk-back.html" data-motion="reveal">
+  <div class="card-thumb"><img src="assets/logs-talk-back/poster-preview.png" alt="" width="3380" height="2240" loading="lazy" decoding="async"></div>
+  <div class="card-top"><span class="mono"><span class="n">02</span>&nbsp;&nbsp;ECE 519B · 2026</span><span class="go" aria-hidden="true">↗</span></div>
+  <h3>When the logs talk back</h3>
+  <p>Measuring how attacker-written text in security logs misleads AI log assistants, and building a defence into Gardenwall.</p>
+  <ul class="tags" aria-label="Topics"><li>prompt injection</li><li>log analysis</li><li>AI security</li><li>security operations</li></ul>
+</a>
+<a class="card" href="projects/p2p-session-telemetry.html" data-motion="reveal">
+  <div class="card-thumb"><img src="assets/p2p-session-telemetry/slide_09_evidence.png" alt="" width="1920" height="940" loading="lazy" decoding="async"></div>
+  <div class="card-top"><span class="mono"><span class="n">03</span>&nbsp;&nbsp;CSC 579 · 2026</span><span class="go" aria-hidden="true">↗</span></div>
+  <h3>P2P Session Telemetry Monitor: Passive Telemetry for Peer-to-Peer Game Sessions</h3>
+  <p>A Rust monitor that measures ping, jitter, loss and relay paths in live peer-to-peer sessions, validated against packet captures.</p>
+  <ul class="tags" aria-label="Topics"><li>network measurement</li><li>Rust</li><li>peer-to-peer</li><li>NAT traversal</li></ul>
+</a>
+<a class="card" href="projects/semantic-6g.html" data-motion="reveal">
+  <div class="card-thumb light"><img src="assets/semantic-6g/fig_video.png" alt="" width="2491" height="1541" loading="lazy" decoding="async"></div>
+  <div class="card-top"><span class="mono"><span class="n">04</span>&nbsp;&nbsp;ECE 514 · 2026</span><span class="go" aria-hidden="true">↗</span></div>
+  <h3>Meaning, Not Bits: Semantic Communication for Warehouse Robots</h3>
+  <p>A queueing model and simulator testing whether meaning-level robot messages make today&#x27;s networks sufficient, and what still needs 6G.</p>
+  <ul class="tags" aria-label="Topics"><li>6G</li><li>semantic communication</li><li>queueing theory</li><li>discrete-event simulation</li></ul>
+</a>
+  </div>
+</div></section>
+
+<section class="section" aria-labelledby="do-h"><div class="wrap">
+  <div class="sec-head" data-motion="reveal"><h2 id="do-h">What I do</h2></div>
+  <div class="do-grid">
+    <div data-motion="reveal"><h3>Infrastructure and recovery</h3><p>I rebuilt a small tax firm's IT from scratch, from the network and servers to the backups and documentation, and proved recovery by restoring a virtual machine into an isolated test network.</p><ul class="tags"><li>Hyper-V</li><li>virtual switches</li><li>Veeam Backup &amp; Replication</li><li>Hyper-V Replica</li><li>NAS</li><li>UPS</li></ul></div>
+    <div data-motion="reveal"><h3>Networking and security</h3><p>Graduate studies in advanced computer networking, telecommunications and information security, applied in projects on sandboxing, prompt injection and peer-to-peer network measurement.</p><ul class="tags"><li>TCP/IP</li><li>routers and firewalls</li><li>VPN remote access</li><li>network segmentation</li><li>SMB file sharing</li><li>Ubiquiti networking</li></ul></div>
+    <div data-motion="reveal"><h3>Building and explaining</h3><p>I build and test tools in Rust and Python, and translate technical risk into clear information for business audiences.</p><ul class="tags"><li>Rust</li><li>Python</li><li>PowerShell</li><li>Git</li><li>REST APIs</li><li>Linux</li></ul></div>
+  </div>
+</div></section>
+
+<section class="section" aria-labelledby="about-h"><div class="wrap">
+  <div class="teaser" data-motion="reveal">
+    <div><h2 id="about-h">An unusual route into security</h2><p>I came to security engineering by an unusual route. When I applied to UVic I considered engineering, but I was already running small business ventures, so I chose commerce to strengthen my communication and business skills. That choice taught me something I still rely on: a technical fix only matters if the people paying for it understand why they need it.</p></div>
+    <a class="btn sec" href="about.html">Read more about me</a>
+  </div>
+</div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>© 2026 Joel LeVecque</p>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/joel-levecque/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+      <li><a href="https://github.com/spaghetticodeclanker/Gardenwall" target="_blank" rel="noopener">Gardenwall on GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+    </ul>
+  </div>
+</footer>
+<script src="js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the logs talk back · Joel LeVecque</title>
+<meta name="description" content="Measuring how attacker-written text in security logs misleads AI log assistants, and building a defence into Gardenwall.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="When the logs talk back · Joel LeVecque">
+<meta property="og:description" content="Measuring how attacker-written text in security logs misleads AI log assistants, and building a defence into Gardenwall.">
+<meta name="theme-color" content="#070B12">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/motion.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Joel LeVecque, home"><i aria-hidden="true"></i><span>Joel LeVecque</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../projects/index.html" aria-current="page">Projects</a></li>
+        <li><a href="https://www.linkedin.com/in/joel-levecque/" target="_blank" rel="noopener">LinkedIn<span class="ext-ico" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="page-hero"><div class="wrap">
+  <p class="crumb"><a href="index.html">Projects</a> / When the logs talk back</p>
+  <h1>When the logs talk back</h1>
+  <p class="lede">Measuring how attacker-written text in security logs misleads AI log assistants, and building a defence into Gardenwall.</p>
+  <dl class="facts">
+    <div><dt class="mono">Context</dt><dd>ECE 519B course poster, University of Victoria</dd></div>
+    <div><dt class="mono">Dates</dt><dd>November 2026; presented 2026-11-30</dd></div>
+    <div><dt class="mono">Focus</dt><dd>prompt injection, log analysis, AI security</dd></div>
+  </dl>
+</div></div>
+<div class="wrap cs-body">
+  <nav class="toc" aria-label="Sections on this page"><ol><li><a href="#overview"><span>01</span>Overview</a></li><li><a href="#objective"><span>02</span>Objective</a></li><li><a href="#my-role"><span>03</span>My role</a></li><li><a href="#approach"><span>04</span>Approach</a></li><li><a href="#outcome"><span>05</span>Outcome</a></li><li><a href="#skills-gained"><span>06</span>Skills gained</a></li><li><a href="#artifacts"><span>07</span>Artifacts</a></li><li><a href="#reflection"><span>08</span>Reflection</a></li></ol></nav>
+  <article>
+<section class="cs-sec" id="overview" aria-labelledby="overview-h" data-motion="reveal">
+<span class="num" aria-hidden="true">01</span><h2 id="overview-h">Overview</h2>
+<div class="prose"><p>Security teams increasingly ask AI assistants to summarize their logs. But logs contain text an attacker controls: a browser's User-Agent, a typed SSH username, a request body. If that text reads like an instruction, the assistant may follow it, hiding an intrusion or inventing one. For ECE 519B, I presented a poster analysing a 2026 USENIX Security paper on this "passive prompt injection", tested the attack on current local models, and built and evaluated a defence in Gardenwall.</p></div>
+</section>
+<section class="cs-sec" id="objective" aria-labelledby="objective-h" data-motion="reveal">
+<span class="num" aria-hidden="true">02</span><h2 id="objective-h">Objective</h2>
+<div class="prose"><ul><li>Explain the paper's threat model, benchmark and results to a general engineering audience.</li><li>Critically assess the paper's methods, strengths and inconsistencies.</li><li>Test whether the attack still works on 2026 local models.</li><li>Build a log analysis mode where attacker-written text cannot change the findings, and measure it.</li></ul></div>
+</section>
+<section class="cs-sec" id="my-role" aria-labelledby="my-role-h" data-motion="reveal">
+<span class="num" aria-hidden="true">03</span><h2 id="my-role-h">My role</h2>
+<div class="prose">
+<p>I chose the paper, designed the extension experiments and Gardenwall's log-analysis defence, directed the work and verified every result. AI coding tools assisted with implementing the test harness and the Gardenwall code.</p></div>
+</section>
+<section class="cs-sec" id="approach" aria-labelledby="approach-h" data-motion="reveal">
+<span class="num" aria-hidden="true">04</span><h2 id="approach-h">Approach</h2>
+<div class="prose"><ul><li><strong>Critique:</strong> redrew the paper's charts and noted its weaknesses, such as GPT-4o judging results while also being a target.</li><li><strong>Extension:</strong> ran 144 attacks and 48 controls on a safety-tuned 27B model and an "abliterated" copy with refusals removed, scored by deterministic rules, not another AI.</li><li><strong>Gap found:</strong> Gardenwall marked web pages as untrusted but not files or command output, which is how a coding agent reads logs. I added a warning note for text addressed to an AI.</li><li><strong>Deciding outside the model:</strong> Gardenwall's own detectors find brute force, web attacks and injected text in every record; the model explains the findings but cannot change them.</li><li><strong>Hiding attacker text:</strong> attacker-writable fields stay hidden unless the model asks for one, which arrives quoted and labelled.</li><li><strong>Checking the report:</strong> the summary is compared with the findings, and omissions or downplaying are marked.</li></ul></div>
+<div class="key-visual wide"><figure>
+  <a class="frame " href="../assets/logs-talk-back/poster-preview.png" data-lightbox data-panel=""><img src="../assets/logs-talk-back/poster-preview.png" alt="Two poster panels with headings, bar charts of attack success rates and a threat model diagram." width="3380" height="2240" loading="lazy" decoding="async"></a>
+  <figcaption>Preview of both poster panels.</figcaption>
+</figure></div>
+</section>
+<section class="cs-sec" id="outcome" aria-labelledby="outcome-h" data-motion="reveal">
+<span class="num" aria-hidden="true">05</span><h2 id="outcome-h">Outcome</h2>
+<div class="prose"><ul><li>Of 2,569 benchmark attacks, 0 reached the model's default view and 0 findings were lost.</li><li>0 false positives on 231,075 real Windows log lines.</li><li>On 120 attacks, a local 27B model reading raw logs was fooled 11 times (9.2%); with Gardenwall, 0 times (95% confidence interval 0 to 3.1%).</li><li>In my extension, both models failed at similar rates (4.2% and 4.9%) but differently: one leaked a secret, the other hid the attack.</li><li>Presented the poster on 2026-11-30.</li></ul></div>
+</section>
+<section class="cs-sec" id="skills-gained" aria-labelledby="skills-gained-h" data-motion="reveal">
+<span class="num" aria-hidden="true">06</span><h2 id="skills-gained-h">Skills gained</h2>
+<div class="prose"><ul class="gained"><li>I can now read a security paper critically and separate a convincing threat from weak measurement.</li><li>I can now design a fair experiment with controls, deterministic scoring and confidence intervals.</li><li>I can now keep security decisions in deterministic code instead of a model's judgement.</li><li>I can now explain prompt injection to a non-specialist audience on one poster.</li></ul></div>
+</section>
+<section class="cs-sec" id="artifacts" aria-labelledby="artifacts-h" data-motion="reveal">
+<span class="num" aria-hidden="true">07</span><h2 id="artifacts-h">Artifacts</h2>
+<div class="art-group wide"><h3>Documents</h3><div class="pdf-card"><a class="thumb" href="../assets/logs-talk-back/poster-when-the-logs-talk-back.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../assets/logs-talk-back/poster-preview.png" alt="" width="3380" height="2240" loading="lazy" decoding="async"></a><div><span class="mono kind">PDF · poster-when-the-logs-talk-back.pdf</span><h4>Poster: When the logs talk back</h4><p>The full two-panel poster (17 by 22 inches) presented on 2026-11-30.</p><p class="sr-only">PDF of the poster &quot;When the logs talk back&quot;, covering the problem, threat model, method, results, critique and my extension.</p><div class="btns"><a class="btn pri sm" href="../assets/logs-talk-back/poster-when-the-logs-talk-back.pdf" target="_blank" rel="noopener">Open PDF<span class="sr-only"> (opens in a new tab)</span></a><a class="btn sec sm" href="../assets/logs-talk-back/poster-when-the-logs-talk-back.pdf" download>Download</a></div></div></div></div>
+<div class="art-group wide"><h3>Images</h3><div class="gallery"><figure>
+  <a class="frame " href="../assets/logs-talk-back/poster-preview.png" data-lightbox data-panel=""><img src="../assets/logs-talk-back/poster-preview.png" alt="Two poster panels with headings, bar charts of attack success rates and a threat model diagram." width="3380" height="2240" loading="lazy" decoding="async"></a>
+  <figcaption>Preview of both poster panels.</figcaption>
+</figure></div></div>
+<div class="art-group wide"><h3>Videos</h3><div class="videos"><figure>
+  <video controls preload="metadata" playsinline muted width="1920" height="1080" aria-label="An animated diagram of an attacker, web server, log storage, AI copilot and analyst, ending with the copilot reporting &quot;No security events detected&quot;."><source src="../assets/logs-talk-back/a-passive-injection.mp4#t=1" type="video/mp4"><a href="../assets/logs-talk-back/a-passive-injection.mp4">Download the video (MP4)</a></video>
+  <figcaption>Animation: how one ordinary web request plants a payload that fires later, when an analyst asks the AI about the logs.</figcaption>
+</figure>
+<figure>
+  <video controls preload="metadata" playsinline muted width="1920" height="1080" aria-label="Animated bar charts comparing attack success for a safety-tuned and an abliterated 27B model under four setups."><source src="../assets/logs-talk-back/d-my-results.mp4#t=1" type="video/mp4"><a href="../assets/logs-talk-back/d-my-results.mp4">Download the video (MP4)</a></video>
+  <figcaption>Animation of my extension results: attack rates per model and defence, and the effect of larger log batches.</figcaption>
+</figure>
+<figure>
+  <video controls preload="metadata" playsinline muted width="1920" height="1080" aria-label="An animated agent session where an injected curl command fails against three walls: secret files hidden, no network, and user approval."><source src="../assets/logs-talk-back/e-decide-outside.mp4#t=1" type="video/mp4"><a href="../assets/logs-talk-back/e-decide-outside.mp4">Download the video (MP4)</a></video>
+  <figcaption>Animation: even if the model obeys an injected command, Gardenwall's sandbox, hidden secrets and approvals stop it.</figcaption>
+</figure></div></div>
+</section>
+<section class="cs-sec" id="reflection" aria-labelledby="reflection-h" data-motion="reveal">
+<span class="num" aria-hidden="true">08</span><h2 id="reflection-h">Reflection</h2>
+<div class="prose"><p>At the ECE 519B poster session, I mainly had to explain that Gardenwall is still in development. Its defences now correctly identify 100% of the attacks in the test catalogue, but I pointed out a weakness in that number: I developed and tuned the defences against that same catalogue, so the result may be optimistic. A perfect score does not mean the system is impossible to fool.</p>
+<p>Those conversations sharpened the main lesson of the project: a perfect score on your own benchmark is not proof. At best, it is a regression guard that shows nothing has broken. What I can stand behind more firmly is structural: attacker text never reaches the model's view unless the model asks for it, and no log line can remove a finding.</p>
+<p>Real data had already shown me how easily a rule can look right on paper and fail in practice. Flagging a bare "SYSTEM:" prefix seemed sensible until it fired on ordinary Windows lines such as "Operating System: Upgrade", so I narrowed the rule.</p>
+<p>My next step is to evaluate the defences on independent datasets that I did not use while building them. That is the only way to learn how well they hold up against attacks they were not tuned for.</p></div>
+</section>
+  </article>
+</div>
+<div class="wrap">
+  <nav class="pn" aria-label="More projects">
+    <a href="gardenwall.html"><span class="mono">Previous project</span><b>Gardenwall</b></a>
+    <a class="next" href="p2p-session-telemetry.html"><span class="mono">Next project</span><b>P2P Session Telemetry Monitor</b></a>
+  </nav>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>© 2026 Joel LeVecque</p>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/joel-levecque/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+      <li><a href="https://github.com/spaghetticodeclanker/Gardenwall" target="_blank" rel="noopener">Gardenwall on GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../js/site.js"></script>
+</body>
+</html>

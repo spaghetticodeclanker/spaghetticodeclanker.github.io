@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P2P Session Telemetry Monitor · Joel LeVecque</title>
+<meta name="description" content="A Rust monitor that measures ping, jitter, loss and relay paths in live peer-to-peer sessions, validated against packet captures.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="P2P Session Telemetry Monitor · Joel LeVecque">
+<meta property="og:description" content="A Rust monitor that measures ping, jitter, loss and relay paths in live peer-to-peer sessions, validated against packet captures.">
+<meta name="theme-color" content="#070B12">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/motion.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Joel LeVecque, home"><i aria-hidden="true"></i><span>Joel LeVecque</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../projects/index.html" aria-current="page">Projects</a></li>
+        <li><a href="https://www.linkedin.com/in/joel-levecque/" target="_blank" rel="noopener">LinkedIn<span class="ext-ico" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="page-hero"><div class="wrap">
+  <p class="crumb"><a href="index.html">Projects</a> / P2P Session Telemetry Monitor</p>
+  <h1>P2P Session Telemetry Monitor: Passive Telemetry for Peer-to-Peer Game Sessions</h1>
+  <p class="lede">A Rust monitor that measures ping, jitter, loss and relay paths in live peer-to-peer sessions, validated against packet captures.</p>
+  <dl class="facts">
+    <div><dt class="mono">Context</dt><dd>CSC 579 (graduate networking), University of Victoria: research project</dd></div>
+    <div><dt class="mono">Dates</dt><dd>October – December 2026</dd></div>
+    <div><dt class="mono">Focus</dt><dd>network measurement, Rust, peer-to-peer</dd></div>
+  </dl>
+</div></div>
+<div class="wrap cs-body">
+  <nav class="toc" aria-label="Sections on this page"><ol><li><a href="#overview"><span>01</span>Overview</a></li><li><a href="#objective"><span>02</span>Objective</a></li><li><a href="#my-role"><span>03</span>My role</a></li><li><a href="#approach"><span>04</span>Approach</a></li><li><a href="#outcome"><span>05</span>Outcome</a></li><li><a href="#skills-gained"><span>06</span>Skills gained</a></li><li><a href="#artifacts"><span>07</span>Artifacts</a></li><li><a href="#reflection"><span>08</span>Reflection</a></li></ol></nav>
+  <article>
+<section class="cs-sec" id="overview" aria-labelledby="overview-h" data-motion="reveal">
+<span class="num" aria-hidden="true">01</span><h2 id="overview-h">Overview</h2>
+<div class="prose"><p>A peer-to-peer multiplayer game on Steam connects its players directly, and Steam falls back to Valve's relay servers when a direct path fails. Players see none of this. I built a passive Windows command-line monitor to answer one research question: how can real-time network telemetry be used to analyse, and potentially improve, connection quality in geographically distributed peer-to-peer sessions? For each peer it reports ping, jitter, loss, direct or relayed path, approximate region, and how close the ping is to the speed-of-light limit in fibre.</p></div>
+</section>
+<section class="cs-sec" id="objective" aria-labelledby="objective-h" data-motion="reveal">
+<span class="num" aria-hidden="true">02</span><h2 id="objective-h">Objective</h2>
+<div class="prose"><ul><li>Measure per-peer round-trip time (RTT), jitter and loss without touching the game.</li><li>Detect direct versus relayed paths, including relays Steam does not flag.</li><li>Validate every method against packet captures.</li><li>Quantify what relays and VPN exits cost or save.</li></ul></div>
+</section>
+<section class="cs-sec" id="my-role" aria-labelledby="my-role-h" data-motion="reveal">
+<span class="num" aria-hidden="true">03</span><h2 id="my-role-h">My role</h2>
+<div class="prose">
+<p>I conceived the research question, designed the eight experiments, ran the measurements, and verified the results against packet captures. AI coding tools assisted with implementation under my direction.</p></div>
+</section>
+<section class="cs-sec" id="approach" aria-labelledby="approach-h" data-motion="reveal">
+<span class="num" aria-hidden="true">04</span><h2 id="approach-h">Approach</h2>
+<div class="prose"><ul><li><strong>Passive inputs:</strong> Steam session state, kernel ETW packet timing, and Windows Packet Monitor reading headers only. It never injects into or modifies the game.</li><li><strong>RTT:</strong> STUN request/reply pairing by transaction ID (RFC 3489).</li><li><strong>Jitter:</strong> RFC 3550, on the other player's 12 Hz game stream.</li><li><strong>Relay detection</strong> from four signals, including Steam's flag and a list of relay addresses.</li><li><strong>Offline GeoIP</strong> at country and province level, with a fibre-bound minimum ping.</li><li><strong>Privacy by design:</strong> exports use salted hashes and truncated IP addresses.</li><li><strong>Validation</strong> against packet captures and injected delay and loss.</li></ul></div>
+</section>
+<section class="cs-sec" id="outcome" aria-labelledby="outcome-h" data-motion="reveal">
+<span class="num" aria-hidden="true">05</span><h2 id="outcome-h">Outcome</h2>
+<div class="prose"><ul><li>RTT within a median of 0.04 ms of packet captures on every path tested.</li><li>Found two silent failure modes in the size-based timing used by earlier tools (a pairing shift after one lost reply; aliasing above about 487 ms); transaction-ID pairing fixes both.</li><li>In one 49-minute run, 18 of 25 peers (72%) were relayed; Steam's flag marked 1. Later runs showed far lower shares.</li><li>A relay added 88 ms on a short path but was 19 ms faster on an ~11,000 km path.</li><li>Median lowest RTT: 2.05× the fibre bound (19 connections).</li><li>A VPN exit won on only 1 of 4 paths.</li><li>Under 1% of one CPU core; 181 Rust and 50 Python tests; CI with clippy warnings as errors.</li></ul>
+<p>Source available on request via LinkedIn.</p></div>
+<div class="key-visual wide"><figure>
+  <a class="frame panel-warm" href="../assets/p2p-session-telemetry/paths.svg" data-lightbox data-panel="panel-warm"><img src="../assets/p2p-session-telemetry/paths.svg" alt="Diagram of two player pairs. Short hotspot path: direct 46 ms, relayed 134 ms. Path of about 11,000 km: relayed 185 to 187 ms, direct 201 to 205 ms." width="736" height="200" loading="lazy" decoding="async"></a>
+  <figcaption>A relay added 88 ms on a short path but was faster than every direct path on an ~11,000 km path.</figcaption>
+</figure></div>
+</section>
+<section class="cs-sec" id="skills-gained" aria-labelledby="skills-gained-h" data-motion="reveal">
+<span class="num" aria-hidden="true">06</span><h2 id="skills-gained-h">Skills gained</h2>
+<div class="prose"><ul class="gained"><li>I can now build a passive measurement tool from OS telemetry.</li><li>I can now validate a metric against packet-capture ground truth.</li><li>I can now read NAT traversal and relay behaviour from STUN traffic.</li><li>I can now run controlled impairment experiments, one variable at a time.</li><li>I can now write tested Rust with continuous integration.</li></ul></div>
+</section>
+<section class="cs-sec" id="artifacts" aria-labelledby="artifacts-h" data-motion="reveal">
+<span class="num" aria-hidden="true">07</span><h2 id="artifacts-h">Artifacts</h2>
+<div class="art-group wide"><h3>Images</h3><div class="gallery"><figure>
+  <a class="frame panel-warm" href="../assets/p2p-session-telemetry/paths.svg" data-lightbox data-panel="panel-warm"><img src="../assets/p2p-session-telemetry/paths.svg" alt="Diagram of two player pairs. Short hotspot path: direct 46 ms, relayed 134 ms. Path of about 11,000 km: relayed 185 to 187 ms, direct 201 to 205 ms." width="736" height="200" loading="lazy" decoding="async"></a>
+  <figcaption>A relay added 88 ms on a short path but was faster than every direct path on an ~11,000 km path.</figcaption>
+</figure>
+<figure>
+  <a class="frame panel-warm" href="../assets/p2p-session-telemetry/e4-hotspot.svg" data-lightbox data-panel="panel-warm"><img src="../assets/p2p-session-telemetry/e4-hotspot.svg" alt="Range chart. Direct: minimum 31.6, median 45.9, 95th percentile 67.8 ms. Relayed 1: 76.9, 134.0, 174.1 ms. Relayed 2: 72.5, 133.8, 164.3 ms." width="736" height="208" loading="lazy" decoding="async"></a>
+  <figcaption>Ping range for one direct and two relayed sessions on the same short path.</figcaption>
+</figure>
+<figure>
+  <a class="frame panel-warm" href="../assets/p2p-session-telemetry/e5-inflation.svg" data-lightbox data-panel="panel-warm"><img src="../assets/p2p-session-telemetry/e5-inflation.svg" alt="Scatter plot of lowest RTT divided by the fibre bound against distance for 19 peers. Short paths spread between 2.2 and 3.6, long paths between 1.5 and 2.4; median line at 2.05." width="736" height="400" loading="lazy" decoding="async"></a>
+  <figcaption>Measured minimum RTT versus the speed-of-light-in-fibre bound for 19 home connections.</figcaption>
+</figure>
+<figure>
+  <a class="frame panel-warm" href="../assets/p2p-session-telemetry/e6-exits.svg" data-lightbox data-panel="panel-warm"><img src="../assets/p2p-session-telemetry/e6-exits.svg" alt="Dot chart of the change in median ping for each VPN exit against Steam&#x27;s route in four player pairs. Only the about 12,600 km path shows faster results, by 9 and 11 ms; every other exit is 5 to 173 ms slower." width="736" height="288" loading="lazy" decoding="async"></a>
+  <figcaption>VPN exits compared with Steam's own route on four tested pairs.</figcaption>
+</figure>
+<figure>
+  <a class="frame " href="../assets/p2p-session-telemetry/slide_09_evidence.png" data-lightbox data-panel=""><img src="../assets/p2p-session-telemetry/slide_09_evidence.png" alt="Slide contrasting smooth UDP with 250 ms added delay and choppy TCP fallback with only 50 ms." width="1920" height="940" loading="lazy" decoding="async"></a>
+  <figcaption>Presentation slide: why ping is not what the player feels (experiment E3).</figcaption>
+</figure>
+<figure>
+  <a class="frame " href="../assets/p2p-session-telemetry/slide_11_pitfalls.png" data-lightbox data-panel=""><img src="../assets/p2p-session-telemetry/slide_11_pitfalls.png" alt="Table of pitfalls (variables, ground truth, tool trust, sample, ping) with how this project handled each." width="1920" height="940" loading="lazy" decoding="async"></a>
+  <figcaption>Presentation slide: methodology pitfalls I avoided, compared with a published study.</figcaption>
+</figure>
+<figure>
+  <a class="frame " href="../assets/p2p-session-telemetry/slide_12_bug.png" data-lightbox data-panel=""><img src="../assets/p2p-session-telemetry/slide_12_bug.png" alt="Slide showing 18 of 1,349 pairs correct with the old rule and 1,349 of 1,349 with the fix." width="1920" height="940" loading="lazy" decoding="async"></a>
+  <figcaption>Presentation slide: the pairing bug I found in my own first version.</figcaption>
+</figure></div></div>
+<div class="art-group wide"><h3>Videos</h3><div class="videos"><figure>
+  <video controls preload="metadata" playsinline muted width="1920" height="1080" aria-label="Side-by-side animation of evenly spaced UDP updates and bunched TCP updates."><source src="../assets/p2p-session-telemetry/A5_udp_vs_tcp.mp4#t=1" type="video/mp4"><a href="../assets/p2p-session-telemetry/A5_udp_vs_tcp.mp4">Download the video (MP4)</a></video>
+  <figcaption>Animation: why Steam's TCP fallback feels choppy at lower ping than UDP.</figcaption>
+</figure></div></div>
+<div class="art-group wide"><h3>Code</h3><figure>
+<div class="code"><p class="code-head"><span class="mono file">stun_pairing_excerpt.rs</span><a href="../assets/p2p-session-telemetry/stun_pairing_excerpt.rs" download>Download</a></p><pre tabindex="0" aria-label="Rust source code for the on_reply function of the STUN matcher."><code><span class="t-c">// Excerpt from src/stun.rs (the monitor): the size-based fallback that</span>
+<span class="t-c">// turns Steam&#x27;s STUN connectivity checks into round-trip-time samples.</span>
+<span class="t-c">//</span>
+<span class="t-c">// Matching policy. Requests to each peer are queued in time order. When a</span>
+<span class="t-c">// reply arrives:</span>
+<span class="t-c">// 1. requests older than `timeout` are discarded and counted as lost;</span>
+<span class="t-c">// 2. the reply is paired with the NEWEST request sent before it, and any</span>
+<span class="t-c">//    older outstanding requests are counted as lost.</span>
+<span class="t-c">//</span>
+<span class="t-c">// Why newest and not oldest: the oldest-first rule fails badly after a single</span>
+<span class="t-c">// lost reply. The unanswered request stays at the front of the queue, so every</span>
+<span class="t-c">// later reply is paired with the request sent one check earlier: a relayed</span>
+<span class="t-c">// 22 ms RTT read as ~515 ms for the rest of the session. Newest-first recovers</span>
+<span class="t-c">// on the very next reply. (Live, exact pairing by STUN transaction ID is used</span>
+<span class="t-c">// instead whenever packet headers are available.)</span>
+
+    <span class="t-c">/// Handle a reply-sized packet.</span>
+    <span class="t-k">fn</span> on_reply(&amp;<span class="t-k">mut</span> <span class="t-k">self</span>, d: &amp;Datagram) -&gt; Option&lt;Matched&gt; {
+        <span class="t-k">let</span> c = <span class="t-k">self</span>.counters.entry(d.remote).or_default();
+        c.replies += <span class="t-n">1</span>;
+        <span class="t-k">let</span> q = <span class="t-k">self</span>.pending.entry(d.remote).or_default();
+
+        <span class="t-c">// Step 1: expire requests too old to be answered by this reply.</span>
+        <span class="t-k">while</span> <span class="t-k">let</span> <span class="t-k">Some</span>(&amp;t) = q.front() {
+            <span class="t-k">if</span> d.t_ns - t &gt; <span class="t-k">self</span>.cfg.timeout_ns {
+                q.pop_front();
+                c.lost_requests += <span class="t-n">1</span>;
+            } <span class="t-k">else</span> {
+                <span class="t-k">break</span>;
+            }
+        }
+
+        <span class="t-c">// Step 2: pair with the newest request sent at or before the reply.</span>
+        <span class="t-c">// Requests timestamped after the reply are left alone, so the RTT can</span>
+        <span class="t-c">// never be negative.</span>
+        <span class="t-k">match</span> q.iter().rposition(|&amp;t| t &lt;= d.t_ns) {
+            <span class="t-k">Some</span>(i) =&gt; {
+                <span class="t-k">let</span> t_req = q[i];
+                <span class="t-c">// The `i` requests in front of it were never answered.</span>
+                c.lost_requests += i <span class="t-k">as</span> u64;
+                q.drain(..=i);
+                c.matched += <span class="t-n">1</span>;
+                <span class="t-k">if</span> <span class="t-k">self</span>.cfg.skip_first_pair &amp;&amp; c.matched == <span class="t-n">1</span> {
+                    <span class="t-k">return</span> <span class="t-k">None</span>;
+                }
+                <span class="t-k">Some</span>(Matched {
+                    remote: d.remote,
+                    t_ns: d.t_ns,
+                    rtt_ms: (d.t_ns - t_req) <span class="t-k">as</span> f64 / <span class="t-n">1e6</span>,
+                })
+            }
+            <span class="t-c">// A reply with no request waiting (or only later ones).</span>
+            <span class="t-k">None</span> =&gt; {
+                c.unmatched_replies += <span class="t-n">1</span>;
+                <span class="t-k">None</span>
+            }
+        }
+    }</code></pre></div>
+<figcaption>Rust excerpt: pairing each STUN reply with the newest outstanding request.</figcaption>
+</figure></div>
+</section>
+<section class="cs-sec" id="reflection" aria-labelledby="reflection-h" data-motion="reveal">
+<span class="num" aria-hidden="true">08</span><h2 id="reflection-h">Reflection</h2>
+<div class="prose"><p>The changes in relay behaviour taught me the most. In one 49-minute run, 18 of 25 peers (72%) were relayed, while Steam's flag marked only one. Later runs fell below 10% after Steam's check timing changed without a client update. That made me realize how complex peer-to-peer networking is, and how much of it can change without notice. A single run describes that run, not the system.</p>
+<p>It also showed me the importance of testing over an extended period. If I had stopped after only a few tests and connections, I would have had a very narrow view of them and would probably have reached an incorrect or incomplete understanding. Relays themselves made the same point: I expected a relay always to cost latency, but on the ~11,000 km path it was the faster route.</p>
+<p>Repeated checking also caught an error in my own tool. My first pairing rule shifted every later pair after one lost reply, and only a packet capture exposed it. I now treat any metric as unverified until I have checked it against ground truth.</p>
+<p>Directing AI coding tools here taught me to plan the work in clear steps and to verify each result against measurements rather than accept it at face value.</p></div>
+</section>
+  </article>
+</div>
+<div class="wrap">
+  <nav class="pn" aria-label="More projects">
+    <a href="logs-talk-back.html"><span class="mono">Previous project</span><b>When the logs talk back</b></a>
+    <a class="next" href="semantic-6g.html"><span class="mono">Next project</span><b>Meaning, not bits</b></a>
+  </nav>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>© 2026 Joel LeVecque</p>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/joel-levecque/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+      <li><a href="https://github.com/spaghetticodeclanker/Gardenwall" target="_blank" rel="noopener">Gardenwall on GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../js/site.js"></script>
+</body>
+</html>
